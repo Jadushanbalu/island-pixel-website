@@ -1,17 +1,35 @@
 // Island Pixel scripts
 
-// Looping glass background (added to every page)
+// Looping background (added automatically to every page)
 (function () {
   var bg = document.createElement('div');
   bg.className = 'bg-loop';
   bg.setAttribute('aria-hidden', 'true');
-  bg.innerHTML =
-    '<span class="disc d1"></span>' +
-    '<span class="disc ring d2"></span>' +
-    '<span class="disc lime d3"></span>' +
-    '<span class="disc sage d4"></span>' +
-    '<span class="disc ring d5"></span>' +
-    '<span class="disc d6"></span>' +
-    '<span class="disc lime d7"></span>';
+
+  var html =
+    '<span class="blob b1"></span>' +
+    '<span class="blob b2"></span>' +
+    '<span class="blob b3"></span>' +
+    '<span class="blob b4"></span>' +
+    '<span class="ring r1"></span>' +
+    '<span class="ring r2"></span>' +
+    '<span class="ring r3"></span>' +
+    '<span class="orb o1"></span>' +
+    '<span class="orb lime o2"></span>' +
+    '<span class="orb o3"></span>' +
+    '<span class="orb lime o4"></span>' +
+    '<span class="orb o5"></span>';
+
+  var colours = ['', '', 'lime', 'coral'];
+  for (var i = 0; i < 16; i++) {
+    var size = 6 + Math.floor(Math.random() * 10);
+    var left = Math.floor(Math.random() * 98);
+    var dur = 12 + Math.floor(Math.random() * 14);
+    var delay = -Math.floor(Math.random() * 20);
+    var colour = colours[Math.floor(Math.random() * colours.length)];
+    html += '<span class="px ' + colour + '" style="left:' + left + '%;--s:' + size + 'px;--dur:' + dur + 's;--delay:' + delay + 's"></span>';
+  }
+
+  bg.innerHTML = html;
   document.body.prepend(bg);
 })();
