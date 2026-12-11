@@ -1,6 +1,6 @@
 // Island Pixel scripts
 
-// Looping background (added automatically to every page)
+// 1. Looping background (added automatically to every page)
 (function () {
   var bg = document.createElement('div');
   bg.className = 'bg-loop';
@@ -32,4 +32,26 @@
 
   bg.innerHTML = html;
   document.body.prepend(bg);
+})();
+
+// 2. Scroll reveal: items with class "reveal" fade in as they appear
+(function () {
+  document.documentElement.classList.add('js');
+
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  items.forEach(function (el) { observer.observe(el); });
 })();
